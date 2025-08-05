@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Financeiro Completo - Análise Detalhada 2024 vs 2025</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Animações de entrada espetaculares */
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-size: 200% 200%;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            animation: gradientShift 6s ease infinite;
+        }
+        
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .metric-card:hover::before {
+            left: 100%;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.3);
+            background-position: 100% 0;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .chart-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-container::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .chart-container:hover::before {
+            opacity: 1;
+        }
+        
+        .chart-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        /* Animações de entrada sequencial */
+        .animate-fade-in {
+            animation: fadeInSpectacular 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .animate-slide-up {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideUpSpectacular 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        
+        .animate-slide-up:nth-child(1) { animation-delay: 0.1s; }
+        .animate-slide-up:nth-child(2) { animation-delay: 0.2s; }
+        .animate-slide-up:nth-child(3) { animation-delay: 0.3s; }
+        .animate-slide-up:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes fadeInSpectacular {
+            0% { 
+                opacity: 0; 
+                transform: scale(0.8) rotateY(20deg);
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1) rotateY(0deg);
+            }
+        }
+        
+        @keyframes slideUpSpectacular {
+            0% { 
+                opacity: 0; 
+                transform: translateY(50px) scale(0.9);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* Background animado */
+        .dashboard-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientBackground 15s ease infinite;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        
+        .dashboard-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 1;
+        }
+        
+        .dashboard-bg > * {
+            position: relative;
+            z-index: 2;
+        }
+        
+        @keyframes gradientBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Tabs com animações incríveis */
+        .tab-button {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .tab-button:hover::before {
+            left: 100%;
+        }
+        
+        .tab-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .tab-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        /* Transições de conteúdo das tabs */
+        .tab-content {
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            min-height: 70vh;
+            max-height: none;
+            overflow-y: auto;
+        }
+        
+        .tab-content.hidden {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        
+        .tab-content:not(.hidden) {
+            opacity: 1;
+            transform: translateX(0);
+            animation: tabSlideIn 0.6s ease-out;
+        }
+        
+        @keyframes tabSlideIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        .positive { 
+            color: #10b981; 
+        }
+        
+        .negative { 
+            color: #ef4444;
+        }
+        
+        /* Animação para tabelas */
+        table tr {
+            transition: all 0.3s ease;
+        }
+        
+        table tr:hover {
+            background: rgba(102, 126, 234, 0.05);
+            transform: translateX(2px);
+        }
+        
+        /* Micro-interações para números */
+        .metric-value {
+            transition: all 0.3s ease;
+        }
+        
+        .metric-value:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        
+        /* Animação de entrada para o título */
+        .title-animation {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGradient 4s ease infinite;
+        }
+        
+        @keyframes titleGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Cards de métricas detalhadas */
+        .detailed-metric-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .detailed-metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Legendas coloridas */
+        .legend-box {
+            border-left: 4px solid;
+            padding-left: 12px;
+        }
+
+        .legend-parcela { border-left-color: #3b82f6; }
+        .legend-desconto { border-left-color: #ef4444; }
+        .legend-liquido { border-left-color: #10b981; }
+        .legend-aberto { border-left-color: #f59e0b; }
+        .legend-antecip { border-left-color: #8b5cf6; }
+        .legend-vencto { border-left-color: #06b6d4; }
+        .legend-bolsa { border-left-color: #ec4899; }
+        .legend-pago { border-left-color: #059669; }
+        .legend-atraso { border-left-color: #dc2626; }
+    </style>
+</head>
+<body class="dashboard-bg">
+    <div class="container mx-auto px-6 py-8 pb-16">
+        <!-- Header -->
+        <div class="text-center mb-8 animate-fade-in">
+            <h1 class="text-5xl font-bold mb-2 title-animation">🚨 Dashboard de Inadimplência</h1>
+            <p class="text-xl text-gray-600 animate-slide-up">Análise Completa de Pagamentos em Atraso e Recuperação - 2024 vs 2025</p>
+            <div class="mt-4 bg-red-50 border-l-4 border-red-500 p-4 rounded-lg max-w-4xl mx-auto">
+                <div class="flex items-center">
+                    <div class="text-2xl mr-3">⚠️</div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-red-800">Relatório de Inadimplência</h3>
+                        <p class="text-red-700">Este dashboard monitora valores em aberto, pagamentos em atraso e estratégias de recuperação de crédito</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legenda Geral -->
+        <div class="mb-8 animate-slide-up">
+            <div class="chart-container rounded-xl p-6 shadow-lg">
+                <h3 class="text-xl font-semibold mb-4 text-gray-800">🚨 Legenda - Indicadores de Inadimplência</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                    <div class="legend-box legend-parcela">
+                        <strong>Valor Parcela:</strong> Valor total das mensalidades faturadas
+                    </div>
+                    <div class="legend-box legend-desconto">
+                        <strong>Desconto Bolsa:</strong> Reduções aplicadas (não afeta inadimplência)
+                    </div>
+                    <div class="legend-box legend-liquido">
+                        <strong>Valor Líquido:</strong> Valor real a ser cobrado dos alunos
+                    </div>
+                    <div class="legend-box legend-aberto bg-red-50">
+                        <strong>⚠️ Valor em Aberto (2024):</strong> <span class="text-red-700 font-semibold">INADIMPLÊNCIA ATIVA</span> - Valores não pagos
+                    </div>
+                    <div class="legend-box legend-antecip">
+                        <strong>Valor Rec. Antecipado:</strong> Pagamentos adiantados (situação positiva)
+                    </div>
+                    <div class="legend-box legend-vencto">
+                        <strong>Valor Rec. no Vencto:</strong> Pagamentos em dia (situação ideal)
+                    </div>
+                    <div class="legend-box legend-bolsa">
+                        <strong>Valor Bolsa (2024):</strong> Auxílios para reduzir inadimplência
+                    </div>
+                    <div class="legend-box legend-pago">
+                        <strong>Valor Total Pago:</strong> Recuperação efetiva de crédito
+                    </div>
+                    <div class="legend-box legend-atraso bg-red-50">
+                        <strong>🔴 Valor Rec. Atraso (2025):</strong> <span class="text-red-700 font-semibold">RECUPERAÇÃO DE INADIMPLÊNCIA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex justify-center mb-8 animate-slide-up">
+            <div class="bg-white rounded-lg p-1 shadow-lg">
+                <button onclick="showTab('overview')" id="tab-overview" class="tab-button active px-6 py-3 rounded-md font-medium">🚨 Inadimplência Geral</button>
+                <button onclick="showTab('detailed')" id="tab-detailed" class="tab-button px-6 py-3 rounded-md font-medium">📊 Detalhes por Curso</button>
+                <button onclick="showTab('comparison')" id="tab-comparison" class="tab-button px-6 py-3 rounded-md font-medium">🔄 Comparativo 2024x2025</button>
+                <button onclick="showTab('courses')" id="tab-courses" class="tab-button px-6 py-3 rounded-md font-medium">🎓 Análise por Curso</button>
+            </div>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overview-tab" class="tab-content">
+            <!-- KPI Cards Principais -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 animate-slide-up">
+                <div class="metric-card rounded-xl p-6 text-white" style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-80">🚨 Inadimplência 2024</p>
+                            <p class="text-2xl font-bold metric-value">R$ 57.521</p>
+                            <p class="text-xs opacity-70">Valores em aberto</p>
+                        </div>
+                        <div class="text-3xl">⚠️</div>
+                    </div>
+                </div>
+                
+                <div class="metric-card rounded-xl p-6 text-white" style="background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-80">🔄 Recuperação 2025</p>
+                            <p class="text-2xl font-bold metric-value">R$ 919.040</p>
+                            <p class="text-xs opacity-70">Pagamentos em atraso</p>
+                        </div>
+                        <div class="text-3xl">🔄</div>
+                    </div>
+                </div>
+                
+                <div class="metric-card rounded-xl p-6 text-white" style="background: linear-gradient(135deg, #059669 0%, #047857 100%);">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-80">✅ Recuperado 2024</p>
+                            <p class="text-2xl font-bold metric-value">R$ 2.082.053</p>
+                            <p class="text-xs opacity-70">Total efetivamente pago</p>
+                        </div>
+                        <div class="text-3xl">✅</div>
+                    </div>
+                </div>
+                
+                <div class="metric-card rounded-xl p-6 text-white" style="background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-80">🎯 Recuperado 2025</p>
+                            <p class="text-2xl font-bold metric-value">R$ 2.126.428</p>
+                            <p class="text-xs opacity-70">Total efetivamente pago</p>
+                        </div>
+                        <div class="text-3xl">🎯</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficos Principais -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="chart-container rounded-xl p-6 shadow-lg animate-slide-up">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">🚨 Inadimplência: Faturado vs Recuperado</h3>
+                    <p class="text-sm text-gray-600 mb-4">Comparativo entre valores faturados e efetivamente recebidos</p>
+                    <canvas id="overviewChart" width="400" height="300"></canvas>
+                </div>
+                
+                <div class="chart-container rounded-xl p-6 shadow-lg animate-slide-up">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">📊 Estratégias de Redução: Descontos e Bolsas</h3>
+                    <p class="text-sm text-gray-600 mb-2">Auxílios concedidos para prevenir inadimplência</p>
+                    
+                    <!-- Legenda com valores exatos -->
+                    <div class="bg-gray-50 rounded-lg p-4 mb-4 grid grid-cols-2 gap-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-4 h-4 bg-red-500 rounded"></div>
+                            <div>
+                                <span class="text-sm font-medium text-gray-700">2024:</span>
+                                <span class="text-sm font-bold text-red-600" id="discount2024Value">R$ 2.855.752,39</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-4 h-4 bg-red-400 rounded"></div>
+                            <div>
+                                <span class="text-sm font-medium text-gray-700">2025:</span>
+                                <span class="text-sm font-bold text-red-500" id="discount2025Value">R$ 3.254.239,62</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <canvas id="discountChart" width="400" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Tab -->
+        <div id="detailed-tab" class="tab-content hidden">
+            <div class="grid grid-cols-1 gap-8 mb-8">
+                <!-- Tabela Detalhada 2024 -->
+                <div class="chart-container rounded-xl p-6 shadow-lg animate-slide-up">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">📊 Métricas Detalhadas - 2024</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b-2 border-gray-200">
+                                    <th class="text-left py-3 px-4 font-semibold">Curso</th>
+                                    <th class="text-right py-3 px-4 font-semibold">Valor Parcela</th>
+                                    <th class="text-right py-3 px-4 font-semibold">Desconto Bolsa</th>
+                                    <th class="text-right py-3 px-4 font-semibold">Valor Líquido</th>
+                                    <th class="text-right py-3 px-4 font-semibold">Valor em Aberto</th>
+                                    <th class="text-right py-3 px-4 font-semibold">Rec. Antecipado</th>
+                                    <th class="text-right py-3 px-4 font-semibold">Rec. no Vencto</th>
+                                    <th class="text-right py-3 px-4 font-semibold">Valor Bolsa</th>
+                                    <th class="text-right py-3 px-4 font-semibold">Total Pago</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detailed2024TableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tabela Detalhada 2025 -->
+                <div class="chart-container rounded-xl p-6 shadow-lg animate-slide-up">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">📊 Métricas Detalhadas - 2025</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b-2 border-gray-200">
+                                    <th class="text-left py-3 px-4 font-semibold">Curso</th>
+                                    <th class="text-right py-3 px-4 font-semibold">Valor Parcela</th>
+                                    <th class="text-right py-3 px-4 font-semibold">Desconto Bolsa</th>
+                                    <th class="text-right py-3 px-4 font-semibold">Valor Líquido</th>
+                                    <th class="text-right py-3 px-4 font-semibold">Rec. Antecipado</th>
+                                    <th class="text-right py-3 px-4 font-semibold">Rec. no Vencto</th>
+                                    <th class="text-right py-3 px-4 font-semibold">Rec. em Atraso</th>
+                                    <th class="text-right py-3 px-4 font-semibold">Total Pago</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detailed2025TableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Tab -->
+        <div id="comparison-tab" class="tab-content hidden">
+            <!-- Controles de Comparação -->
+            <div class="chart-container rounded-xl p-6 shadow-lg mb-8 animate-slide-up">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 md:mb-0">🔄 Comparativo Interativo</h3>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-2">
+                            <label class="text-sm font-medium text-gray-700">Ano Base:</label>
+                            <select id="baseYear" class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" onchange="updateComparison()">
+                                <option value="2024">2024</option>
+                                <option value="2025">2025</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex items-center space-x-2">
+                            <label class="text-sm font-medium text-gray-700">Comparar com:</label>
+                            <select id="compareYear" class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" onchange="updateComparison()">
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                            </select>
+                        </div>
+                        
+                        <button onclick="swapYears()" class="px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                            🔄 Inverter
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Indicadores de Comparação -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-4 rounded-lg border-l-4 border-blue-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-blue-600 font-medium">Ano Base</p>
+                                <p class="text-2xl font-bold text-blue-800" id="baseYearDisplay">2024</p>
+                            </div>
+                            <div class="text-3xl">📊</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-4 rounded-lg border-l-4 border-purple-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-purple-600 font-medium">Comparando com</p>
+                                <p class="text-2xl font-bold text-purple-800" id="compareYearDisplay">2025</p>
+                            </div>
+                            <div class="text-3xl">📈</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-green-50 to-green-100 p-4 rounded-lg border-l-4 border-green-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-green-600 font-medium">Variação Total</p>
+                                <p class="text-xl font-bold text-green-800" id="totalVariation">+2.13%</p>
+                            </div>
+                            <div class="text-3xl" id="variationIcon">📈</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="chart-container rounded-xl p-6 shadow-lg animate-slide-up">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Comparativo: Valores Totais Pagos</h3>
+                    <canvas id="comparisonChart" width="400" height="300"></canvas>
+                </div>
+                
+                <div class="chart-container rounded-xl p-6 shadow-lg animate-slide-up">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Comparativo: Formas de Recebimento</h3>
+                    <canvas id="receivingChart" width="400" height="300"></canvas>
+                </div>
+            </div>
+
+            <!-- Tabela Comparativa -->
+            <div class="chart-container rounded-xl p-6 shadow-lg animate-slide-up">
+                <h3 class="text-xl font-semibold mb-4 text-gray-800">Comparativo Detalhado por Métrica</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b-2 border-gray-200">
+                                <th class="text-left py-3 px-4 font-semibold">Métrica</th>
+                                <th class="text-right py-3 px-4 font-semibold" id="baseYearHeader">2024 (Base)</th>
+                                <th class="text-right py-3 px-4 font-semibold" id="compareYearHeader">2025 (Comparação)</th>
+                                <th class="text-right py-3 px-4 font-semibold">Variação</th>
+                                <th class="text-right py-3 px-4 font-semibold">Diferença</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparisonTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Courses Tab -->
+        <div id="courses-tab" class="tab-content hidden">
+            <div class="grid grid-cols-1 gap-8 mb-8">
+                <div class="chart-container rounded-xl p-6 shadow-lg animate-slide-up">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Performance Detalhada por Curso</h3>
+                    <canvas id="performanceChart" width="800" height="400"></canvas>
+                </div>
+            </div>
+
+            <!-- Cards Detalhados dos Cursos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="courseCards">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados 2024
+        const data2024 = {
+            'Educação Infantil': {
+                valorParcela: 386545.86,
+                descontoBolsa: 205176.02,
+                valorLiquido: 169721.96,
+                valorEmAberto: 2668.48,
+                valorRecAntecip: 68154.66,
+                valorRecVencto: 79311.95,
+                valorBolsa: 206817.10,
+                valorTotalPago: 167617.47
+            },
+            'Ensino Fundamental Anos Finais': {
+                valorParcela: 1868542.24,
+                descontoBolsa: 1044717.34,
+                valorLiquido: 787466.20,
+                valorEmAberto: 15096.17,
+                valorRecAntecip: 262326.66,
+                valorRecVencto: 311601.71,
+                valorBolsa: 1056656.10,
+                valorTotalPago: 778989.79
+            },
+            'Ensino Fundamental Anos Iniciais': {
+                valorParcela: 1061086.42,
+                descontoBolsa: 581962.16,
+                valorLiquido: 470446.27,
+                valorEmAberto: 16477.86,
+                valorRecAntecip: 166308.10,
+                valorRecVencto: 217709.63,
+                valorBolsa: 583968.95,
+                valorTotalPago: 460852.70
+            },
+            'Ensino Médio': {
+                valorParcela: 1764055.75,
+                descontoBolsa: 1023896.87,
+                valorLiquido: 683066.41,
+                valorEmAberto: 23278.87,
+                valorRecAntecip: 181713.08,
+                valorRecVencto: 282281.15,
+                valorBolsa: 1042668.84,
+                valorTotalPago: 674593.19
+            }
+        };
+
+        // Dados 2025
+        const data2025 = {
+            'Educação Infantil': {
+                valorRecAntecip: 59825.54,
+                valorRecVencto: 34885.57,
+                valorRecAtraso: 66608.55,
+                descontoBolsa: 215913.60,
+                valorLiquido: 165943.06,
+                valorParcela: 382669.92,
+                valorTotalPago: 161319.66
+            },
+            'Ensino Fundamental Anos Finais': {
+                valorRecAntecip: 209396.97,
+                valorRecVencto: 182085.42,
+                valorRecAtraso: 340674.95,
+                descontoBolsa: 1160673.47,
+                valorLiquido: 776046.49,
+                valorParcela: 1939623.46,
+                valorTotalPago: 732157.34
+            },
+            'Ensino Fundamental Anos Iniciais': {
+                valorRecAntecip: 189805.67,
+                valorRecVencto: 112148.84,
+                valorRecAtraso: 239423.52,
+                descontoBolsa: 725279.96,
+                valorLiquido: 563521.99,
+                valorParcela: 1291977.54,
+                valorTotalPago: 541378.03
+            },
+            'Ensino Médio': {
+                valorRecAntecip: 204585.33,
+                valorRecVencto: 214654.85,
+                valorRecAtraso: 272332.94,
+                descontoBolsa: 1152372.59,
+                valorLiquido: 782218.66,
+                valorParcela: 1935807.47,
+                valorTotalPago: 691573.12
+            }
+        };
+
+        // Função para formatar valores em reais
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }).format(value);
+        }
+
+        // Função para calcular percentual
+        function calculatePercentage(value1, value2) {
+            return ((value2 - value1) / value1 * 100).toFixed(2);
+        }
+
+        // Configuração dos gráficos
+        Chart.defaults.font.family = 'Inter';
+        Chart.defaults.plugins.legend.labels.usePointStyle = true;
+
+        // Gráfico Overview
+        const overviewCtx = document.getElementById('overviewChart').getContext('2d');
+        const overviewChart = new Chart(overviewCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2024', '2025'],
+                datasets: [{
+                    label: 'Total Parcelas',
+                    data: [
+                        Object.values(data2024).reduce((sum, course) => sum + course.valorParcela, 0),
+                        Object.values(data2025).reduce((sum, course) => sum + course.valorParcela, 0)
+                    ],
+                    backgroundColor: '#3b82f6',
+                    borderRadius: 8
+                }, {
+                    label: 'Total Pago',
+                    data: [
+                        Object.values(data2024).reduce((sum, course) => sum + course.valorTotalPago, 0),
+                        Object.values(data2025).reduce((sum, course) => sum + course.valorTotalPago, 0)
+                    ],
+                    backgroundColor: '#059669',
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + formatCurrency(context.parsed.y);
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return formatCurrency(value);
+                            }
+                        }
+                    }
+                },
+                animation: {
+                    duration: 2000
+                }
+            }
+        });
+
+        // Gráfico de Descontos
+        const discountCtx = document.getElementById('discountChart').getContext('2d');
+        
+        // Calcular valores dos descontos
+        const discount2024 = Object.values(data2024).reduce((sum, course) => sum + course.descontoBolsa, 0);
+        const discount2025 = Object.values(data2025).reduce((sum, course) => sum + course.descontoBolsa, 0);
+        
+        // Atualizar valores na legenda
+        document.getElementById('discount2024Value').textContent = formatCurrency(discount2024);
+        document.getElementById('discount2025Value').textContent = formatCurrency(discount2025);
+        
+        const discountChart = new Chart(discountCtx, {
+            type: 'line',
+            data: {
+                labels: ['2024', '2025'],
+                datasets: [{
+                    label: 'Descontos/Bolsas',
+                    data: [discount2024, discount2025],
+                    borderColor: '#ef4444',
+                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + formatCurrency(context.parsed.y);
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return formatCurrency(value);
+                            }
+                        }
+                    }
+                },
+                animation: {
+                    duration: 2000
+                }
+            }
+        });
+
+        // Função para mostrar tabs
+        function showTab(tabName) {
+            // Esconder todas as tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remover classe active de todos os botões
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Mostrar tab selecionada
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+            document.getElementById('tab-' + tabName).classList.add('active');
+            
+            // Inicializar conteúdo específico da tab
+            if (tabName === 'detailed') {
+                fillDetailedTables();
+            } else if (tabName === 'comparison') {
+                initComparisonCharts();
+            } else if (tabName === 'courses') {
+                initCourseCharts();
+            }
+        }
+
+        // Preencher tabelas detalhadas
+        function fillDetailedTables() {
+            // Tabela 2024
+            const tbody2024 = document.getElementById('detailed2024TableBody');
+            tbody2024.innerHTML = '';
+            
+            Object.keys(data2024).forEach(courseName => {
+                const course = data2024[courseName];
+                tbody2024.innerHTML += `
+                    <tr class="border-b border-gray-100">
+                        <td class="py-3 px-4 font-medium">${courseName}</td>
+                        <td class="py-3 px-4 text-right">${formatCurrency(course.valorParcela)}</td>
+                        <td class="py-3 px-4 text-right text-red-600">${formatCurrency(course.descontoBolsa)}</td>
+                        <td class="py-3 px-4 text-right text-green-600">${formatCurrency(course.valorLiquido)}</td>
+                        <td class="py-3 px-4 text-right text-orange-600">${formatCurrency(course.valorEmAberto)}</td>
+                        <td class="py-3 px-4 text-right text-purple-600">${formatCurrency(course.valorRecAntecip)}</td>
+                        <td class="py-3 px-4 text-right text-blue-600">${formatCurrency(course.valorRecVencto)}</td>
+                        <td class="py-3 px-4 text-right text-pink-600">${formatCurrency(course.valorBolsa)}</td>
+                        <td class="py-3 px-4 text-right font-semibold text-green-700">${formatCurrency(course.valorTotalPago)}</td>
+                    </tr>
+                `;
+            });
+
+            // Tabela 2025
+            const tbody2025 = document.getElementById('detailed2025TableBody');
+            tbody2025.innerHTML = '';
+            
+            Object.keys(data2025).forEach(courseName => {
+                const course = data2025[courseName];
+                tbody2025.innerHTML += `
+                    <tr class="border-b border-gray-100">
+                        <td class="py-3 px-4 font-medium">${courseName}</td>
+                        <td class="py-3 px-4 text-right">${formatCurrency(course.valorParcela)}</td>
+                        <td class="py-3 px-4 text-right text-red-600">${formatCurrency(course.descontoBolsa)}</td>
+                        <td class="py-3 px-4 text-right text-green-600">${formatCurrency(course.valorLiquido)}</td>
+                        <td class="py-3 px-4 text-right text-purple-600">${formatCurrency(course.valorRecAntecip)}</td>
+                        <td class="py-3 px-4 text-right text-blue-600">${formatCurrency(course.valorRecVencto)}</td>
+                        <td class="py-3 px-4 text-right text-red-600">${formatCurrency(course.valorRecAtraso)}</td>
+                        <td class="py-3 px-4 text-right font-semibold text-green-700">${formatCurrency(course.valorTotalPago)}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Variáveis globais para os gráficos
+        let comparisonChart = null;
+        let receivingChart = null;
+
+        // Inicializar gráficos de comparação
+        function initComparisonCharts() {
+            updateComparison();
+        }
+
+        // Função para atualizar comparação
+        function updateComparison() {
+            const baseYear = document.getElementById('baseYear').value;
+            const compareYear = document.getElementById('compareYear').value;
+            
+            // Atualizar displays
+            document.getElementById('baseYearDisplay').textContent = baseYear;
+            document.getElementById('compareYearDisplay').textContent = compareYear;
+            
+            // Atualizar headers da tabela
+            document.getElementById('baseYearHeader').textContent = `${baseYear} (Base)`;
+            document.getElementById('compareYearHeader').textContent = `${compareYear} (Comparação)`;
+            
+            // Calcular variação total
+            const baseData = baseYear === '2024' ? data2024 : data2025;
+            const compareData = compareYear === '2024' ? data2024 : data2025;
+            
+            const baseTotal = Object.values(baseData).reduce((sum, course) => sum + course.valorTotalPago, 0);
+            const compareTotal = Object.values(compareData).reduce((sum, course) => sum + course.valorTotalPago, 0);
+            
+            const variation = calculatePercentage(baseTotal, compareTotal);
+            const variationElement = document.getElementById('totalVariation');
+            const iconElement = document.getElementById('variationIcon');
+            
+            if (variation >= 0) {
+                variationElement.textContent = `+${variation}%`;
+                variationElement.className = 'text-xl font-bold text-green-800';
+                iconElement.textContent = '📈';
+            } else {
+                variationElement.textContent = `${variation}%`;
+                variationElement.className = 'text-xl font-bold text-red-800';
+                iconElement.textContent = '📉';
+            }
+            
+            // Atualizar gráfico de comparação
+            updateComparisonChart(baseYear, compareYear);
+            
+            // Atualizar gráfico de recebimento
+            updateReceivingChart(baseYear, compareYear);
+            
+            // Atualizar tabela
+            fillComparisonTable(baseYear, compareYear);
+        }
+
+        // Função para trocar anos
+        function swapYears() {
+            const baseYear = document.getElementById('baseYear').value;
+            const compareYear = document.getElementById('compareYear').value;
+            
+            document.getElementById('baseYear').value = compareYear;
+            document.getElementById('compareYear').value = baseYear;
+            
+            updateComparison();
+        }
+
+        // Atualizar gráfico de comparação
+        function updateComparisonChart(baseYear, compareYear) {
+            const ctx = document.getElementById('comparisonChart').getContext('2d');
+            
+            if (comparisonChart) {
+                comparisonChart.destroy();
+            }
+            
+            const baseData = baseYear === '2024' ? data2024 : data2025;
+            const compareData = compareYear === '2024' ? data2024 : data2025;
+            
+            comparisonChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(baseData),
+                    datasets: [{
+                        label: `${baseYear} (Base)`,
+                        data: Object.values(baseData).map(course => course.valorTotalPago),
+                        backgroundColor: baseYear === '2024' ? '#3b82f6' : '#8b5cf6',
+                        borderRadius: 8
+                    }, {
+                        label: `${compareYear} (Comparação)`,
+                        data: Object.values(compareData).map(course => course.valorTotalPago),
+                        backgroundColor: compareYear === '2024' ? '#059669' : '#10b981',
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + formatCurrency(context.parsed.y);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return formatCurrency(value);
+                                }
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 1000
+                    }
+                }
+            });
+        }
+
+        // Atualizar gráfico de recebimento
+        function updateReceivingChart(baseYear, compareYear) {
+            const ctx = document.getElementById('receivingChart').getContext('2d');
+            
+            if (receivingChart) {
+                receivingChart.destroy();
+            }
+            
+            const baseData = baseYear === '2024' ? data2024 : data2025;
+            const compareData = compareYear === '2024' ? data2024 : data2025;
+            
+            let labels = [];
+            let chartData = [];
+            let colors = [];
+            
+            if (baseYear === '2024') {
+                labels.push(`Antecipado ${baseYear}`, `No Vencto ${baseYear}`);
+                chartData.push(
+                    Object.values(baseData).reduce((sum, course) => sum + course.valorRecAntecip, 0),
+                    Object.values(baseData).reduce((sum, course) => sum + course.valorRecVencto, 0)
+                );
+                colors.push('#8b5cf6', '#06b6d4');
+            } else {
+                labels.push(`Antecipado ${baseYear}`, `No Vencto ${baseYear}`, `Em Atraso ${baseYear}`);
+                chartData.push(
+                    Object.values(baseData).reduce((sum, course) => sum + course.valorRecAntecip, 0),
+                    Object.values(baseData).reduce((sum, course) => sum + course.valorRecVencto, 0),
+                    Object.values(baseData).reduce((sum, course) => sum + course.valorRecAtraso, 0)
+                );
+                colors.push('#8b5cf6', '#06b6d4', '#ef4444');
+            }
+            
+            if (compareYear === '2024') {
+                labels.push(`Antecipado ${compareYear}`, `No Vencto ${compareYear}`);
+                chartData.push(
+                    Object.values(compareData).reduce((sum, course) => sum + course.valorRecAntecip, 0),
+                    Object.values(compareData).reduce((sum, course) => sum + course.valorRecVencto, 0)
+                );
+                colors.push('#10b981', '#3b82f6');
+            } else {
+                labels.push(`Antecipado ${compareYear}`, `No Vencto ${compareYear}`, `Em Atraso ${compareYear}`);
+                chartData.push(
+                    Object.values(compareData).reduce((sum, course) => sum + course.valorRecAntecip, 0),
+                    Object.values(compareData).reduce((sum, course) => sum + course.valorRecVencto, 0),
+                    Object.values(compareData).reduce((sum, course) => sum + course.valorRecAtraso, 0)
+                );
+                colors.push('#10b981', '#3b82f6', '#dc2626');
+            }
+            
+            receivingChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: chartData,
+                        backgroundColor: colors,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + formatCurrency(context.parsed);
+                                }
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 1000
+                    }
+                }
+            });
+        }
+
+        // Preencher tabela comparativa
+        function fillComparisonTable(baseYear = '2024', compareYear = '2025') {
+            const tbody = document.getElementById('comparisonTableBody');
+            
+            const baseData = baseYear === '2024' ? data2024 : data2025;
+            const compareData = compareYear === '2024' ? data2024 : data2025;
+            
+            const metrics = [
+                {
+                    name: 'Total Parcelas',
+                    valueBase: Object.values(baseData).reduce((sum, course) => sum + course.valorParcela, 0),
+                    valueCompare: Object.values(compareData).reduce((sum, course) => sum + course.valorParcela, 0)
+                },
+                {
+                    name: 'Total Descontos/Bolsas',
+                    valueBase: Object.values(baseData).reduce((sum, course) => sum + course.descontoBolsa, 0),
+                    valueCompare: Object.values(compareData).reduce((sum, course) => sum + course.descontoBolsa, 0)
+                },
+                {
+                    name: 'Total Líquido',
+                    valueBase: Object.values(baseData).reduce((sum, course) => sum + course.valorLiquido, 0),
+                    valueCompare: Object.values(compareData).reduce((sum, course) => sum + course.valorLiquido, 0)
+                },
+                {
+                    name: 'Total Pago',
+                    valueBase: Object.values(baseData).reduce((sum, course) => sum + course.valorTotalPago, 0),
+                    valueCompare: Object.values(compareData).reduce((sum, course) => sum + course.valorTotalPago, 0)
+                }
+            ];
+
+            tbody.innerHTML = '';
+            metrics.forEach(metric => {
+                const variation = calculatePercentage(metric.valueBase, metric.valueCompare);
+                const difference = metric.valueCompare - metric.valueBase;
+                const variationClass = variation >= 0 ? 'positive' : 'negative';
+                const arrow = variation >= 0 ? '↗️' : '↘️';
+                
+                tbody.innerHTML += `
+                    <tr class="border-b border-gray-100">
+                        <td class="py-3 px-4 font-medium">${metric.name}</td>
+                        <td class="py-3 px-4 text-right">${formatCurrency(metric.valueBase)}</td>
+                        <td class="py-3 px-4 text-right">${formatCurrency(metric.valueCompare)}</td>
+                        <td class="py-3 px-4 text-right ${variationClass} font-semibold">
+                            ${arrow} ${Math.abs(variation)}%
+                        </td>
+                        <td class="py-3 px-4 text-right ${variationClass} font-semibold">
+                            ${formatCurrency(difference)}
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Inicializar gráficos por curso
+        function initCourseCharts() {
+            // Gráfico de Performance
+            const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+            new Chart(performanceCtx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(data2024),
+                    datasets: [{
+                        label: 'Parcelas 2024',
+                        data: Object.values(data2024).map(course => course.valorParcela),
+                        backgroundColor: '#3b82f6',
+                        borderRadius: 6
+                    }, {
+                        label: 'Pago 2024',
+                        data: Object.values(data2024).map(course => course.valorTotalPago),
+                        backgroundColor: '#059669',
+                        borderRadius: 6
+                    }, {
+                        label: 'Parcelas 2025',
+                        data: Object.values(data2025).map(course => course.valorParcela),
+                        backgroundColor: '#8b5cf6',
+                        borderRadius: 6
+                    }, {
+                        label: 'Pago 2025',
+                        data: Object.values(data2025).map(course => course.valorTotalPago),
+                        backgroundColor: '#10b981',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + formatCurrency(context.parsed.y);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return formatCurrency(value);
+                                }
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 2000
+                    }
+                }
+            });
+
+            // Criar cards dos cursos
+            createCourseCards();
+        }
+
+        // Criar cards detalhados dos cursos
+        function createCourseCards() {
+            const container = document.getElementById('courseCards');
+            container.innerHTML = '';
+            
+            Object.keys(data2024).forEach(courseName => {
+                const course2024 = data2024[courseName];
+                const course2025 = data2025[courseName];
+                
+                container.innerHTML += `
+                    <div class="detailed-metric-card rounded-xl p-6 animate-slide-up">
+                        <h4 class="font-semibold text-gray-800 mb-4 text-lg">${courseName}</h4>
+                        
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div class="space-y-2">
+                                <h5 class="font-semibold text-blue-600">2024</h5>
+                                <div class="space-y-1">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Parcela:</span>
+                                        <span class="font-medium">${formatCurrency(course2024.valorParcela)}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Desconto:</span>
+                                        <span class="font-medium text-red-600">${formatCurrency(course2024.descontoBolsa)}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Líquido:</span>
+                                        <span class="font-medium text-green-600">${formatCurrency(course2024.valorLiquido)}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Em Aberto:</span>
+                                        <span class="font-medium text-orange-600">${formatCurrency(course2024.valorEmAberto)}</span>
+                                    </div>
+                                    <div class="flex justify-between border-t pt-1">
+                                        <span class="text-gray-600">Total Pago:</span>
+                                        <span class="font-semibold text-green-700">${formatCurrency(course2024.valorTotalPago)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-2">
+                                <h5 class="font-semibold text-purple-600">2025</h5>
+                                <div class="space-y-1">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Parcela:</span>
+                                        <span class="font-medium">${formatCurrency(course2025.valorParcela)}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Desconto:</span>
+                                        <span class="font-medium text-red-600">${formatCurrency(course2025.descontoBolsa)}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Líquido:</span>
+                                        <span class="font-medium text-green-600">${formatCurrency(course2025.valorLiquido)}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Em Atraso:</span>
+                                        <span class="font-medium text-red-600">${formatCurrency(course2025.valorRecAtraso)}</span>
+                                    </div>
+                                    <div class="flex justify-between border-t pt-1">
+                                        <span class="text-gray-600">Total Pago:</span>
+                                        <span class="font-semibold text-green-700">${formatCurrency(course2025.valorTotalPago)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 pt-4 border-t">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Variação Total Pago:</span>
+                                <span class="font-semibold ${calculatePercentage(course2024.valorTotalPago, course2025.valorTotalPago) >= 0 ? 'positive' : 'negative'}">
+                                    ${calculatePercentage(course2024.valorTotalPago, course2025.valorTotalPago) >= 0 ? '↗️' : '↘️'} 
+                                    ${Math.abs(calculatePercentage(course2024.valorTotalPago, course2025.valorTotalPago))}%
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Inicializar dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animações de entrada sequencial
+            setTimeout(() => {
+                document.querySelectorAll('.animate-slide-up').forEach((el, index) => {
+                    setTimeout(() => {
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    }, index * 200);
+                });
+            }, 300);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'969e71bf6690d97a',t:'MTc1NDMxNDU5My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
